@@ -1,5 +1,4 @@
 import torch
-print(torch.__version__)
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 model_id = "facebook/nllb-200-distilled-600M"
 
@@ -7,10 +6,11 @@ tokenizer = AutoTokenizer.from_pretrained(model_id)
 model = AutoModelForSeq2SeqLM.from_pretrained(
     model_id,
     device_map="auto",
-    torch_dtype=torch.float16   # safe for NLLB
+ dtype=torch.float16,
+    use_safetensors=True
 )
 
-text = "this is too much annoying, is not it?"
+text = "Mahiru Shiina this is too much annoying, is not it?"
 
 inputs = tokenizer(
     text,
