@@ -1,6 +1,6 @@
 import torch
+print(torch.__version__)
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
-
 model_id = "facebook/nllb-200-distilled-600M"
 
 tokenizer = AutoTokenizer.from_pretrained(model_id)
